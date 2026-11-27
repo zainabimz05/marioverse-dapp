@@ -27,7 +27,7 @@ BSFT 5th Semester, Fall 2026 · Final project (group of 2)
 | **MarioCharacters** (MVC) | ERC-721 | [`0x21417Ec8C4BFDf848695650D7b9049ccb9b71192`](https://sepolia.etherscan.io/address/0x21417Ec8C4BFDf848695650D7b9049ccb9b71192) |
 
 - Deployer / contract owner (game admin): [`0x86B0F7aaBa263353337B69a578A044011fbf3C29`](https://sepolia.etherscan.io/address/0x86B0F7aaBa263353337B69a578A044011fbf3C29)
-- GitHub repository: `ADD_GITHUB_URL`
+- GitHub repository: [https://github.com/zainabimz05/marioverse-dapp](https://github.com/zainabimz05/marioverse-dapp)
 
 ### Transaction proofs
 
@@ -134,8 +134,11 @@ Open the link, press **Connect Wallet**, and use a Sepolia account.
 3. Switch MetaMask to the **owner (admin)** account and reconnect. The admin panel lists requests; press **Approve**. The player's balance increases and the kingdom shows *Rewarded on-chain ✓*.
 4. Back on the player account, paste a metadata URL into the NFT box and press **Approve & mint NFT**. Confirm both MetaMask prompts.
 
-Ready-made character metadata is in the `metadata/` folder (Wayfinder, Glowkin, Ember Bat). After pushing this repo to GitHub, replace `YOUR_GITHUB_USERNAME` in those JSON files and use a raw link such as
-`https://raw.githubusercontent.com/<username>/marioverse-dapp/main/metadata/wayfinder.json`.
+Ready-made character metadata is in the `metadata/` folder (Wayfinder, Glowkin, Ember Bat). Paste one of these links into the NFT box:
+
+- `https://raw.githubusercontent.com/zainabimz05/marioverse-dapp/main/metadata/wayfinder.json`
+- `https://raw.githubusercontent.com/zainabimz05/marioverse-dapp/main/metadata/glowkin.json`
+- `https://raw.githubusercontent.com/zainabimz05/marioverse-dapp/main/metadata/ember-bat.json`
 
 ---
 
@@ -143,12 +146,18 @@ Ready-made character metadata is in the `metadata/` folder (Wayfinder, Glowkin, 
 
 `npm test` runs 11 automated tests covering: initial supply, 24-hour claim limit, transfers, reward amounts (20/30/50), reward event, blocking non-owners from rewarding themselves, one reward per kingdom per wallet, rejecting unknown kingdoms, NFT mint failing without approval or with too little MCOIN, and a successful mint that moves 25 MCOIN to the treasury.
 
+## Screenshots
+
+| Front page | Game | Wallet connected |
+|---|---|---|
+| ![MarioVerse front page](screenshots/3.PNG) | ![The Lost Kingdoms game](screenshots/Game.PNG) | ![MetaMask connected on Sepolia](screenshots/Wallet_Connection.PNG) |
+
 ## Project structure
 
 ```
 MarioVerse-dApp/
 ├── contracts/        MarioCoin.sol, MarioCharacters.sol
-├── scripts/          deploy.js
+├── scripts/          deploy.js, check-deployed.js
 ├── test/             marioverse.test.js
 ├── frontend/         index.html, style.css, game.js, script.js, config.js
 ├── metadata/         NFT metadata JSON + original SVG character art
@@ -177,6 +186,6 @@ Solidity 0.8.24 · Hardhat · OpenZeppelin Contracts 5 · ethers.js v6 · MetaMa
 - [x] Both contracts deployed to Sepolia (addresses above)
 - [x] Full wallet flow tested on Sepolia with two accounts (connect, claim, reward, mint, transfer)
 - [x] Transaction proof links added above
-- [ ] Screenshots added to `screenshots/`
-- [ ] GitHub URL added above
+- [x] Screenshots added to `screenshots/`
+- [x] GitHub URL added above
 - [ ] 2–3 minute live demo rehearsed

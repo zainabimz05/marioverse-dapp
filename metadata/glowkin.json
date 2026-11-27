@@ -1,7 +1,7 @@
 {
   "name": "Glowkin",
   "description": "A tiny glowing villager rescued from a cage in the Lost Kingdoms.",
-  "image": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/marioverse-dapp/main/metadata/images/glowkin.svg",
+  "image": "https://raw.githubusercontent.com/zainabimz05/marioverse-dapp/main/metadata/images/glowkin.svg",
   "attributes": [
     {
       "trait_type": "Collection",

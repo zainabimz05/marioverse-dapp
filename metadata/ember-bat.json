@@ -1,7 +1,7 @@
 {
   "name": "Ember Bat",
   "description": "A cinder bat from the Lava Fortress. Fast, loud and very warm.",
-  "image": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/marioverse-dapp/main/metadata/images/ember-bat.svg",
+  "image": "https://raw.githubusercontent.com/zainabimz05/marioverse-dapp/main/metadata/images/ember-bat.svg",
   "attributes": [
     {
       "trait_type": "Collection",
