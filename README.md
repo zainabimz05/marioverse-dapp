@@ -28,6 +28,7 @@ BSFT 5th Semester, Fall 2026 · Final project (group of 2)
 
 - Deployer / contract owner (game admin): [`0x86B0F7aaBa263353337B69a578A044011fbf3C29`](https://sepolia.etherscan.io/address/0x86B0F7aaBa263353337B69a578A044011fbf3C29)
 - GitHub repository: [https://github.com/zainabimz05/marioverse-dapp](https://github.com/zainabimz05/marioverse-dapp)
+- **Live demo:** [https://marioverse-dapp-frontend.vercel.app/](https://marioverse-dapp-frontend.vercel.app/)
 
 ### Transaction proofs
 
