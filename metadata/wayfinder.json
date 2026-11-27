@@ -1,0 +1,11 @@
+{
+  "name": "Wayfinder",
+  "description": "The hooded hero of the Lost Kingdoms. Carries a golden scarf and never stops running.",
+  "image": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/marioverse-dapp/main/metadata/images/wayfinder.svg",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "MarioVerse Characters"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e6392f" />
+  <title>MarioVerse | Mushroom Kingdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">🍄</span><span>MARIO<span class="brand-accent">VERSE</span></span></a>
+    <div class="top-actions">
+      <span class="network-pill"><span class="dot"></span> Sepolia Testnet</span>
+      <button id="connectBtn" class="btn btn-light">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO THE MUSHROOM KINGDOM</p>
+        <h1>Your adventure.<br><span>Your tokens.</span><br>Your kingdom.</h1>
+        <p class="hero-sub">Collect MCOIN, power up your journey, and mint rare character collectibles on the blockchain.</p>
+        <div class="hero-actions">
+          <button class="btn btn-yellow" id="claimHeroBtn">🎁 Claim 10 MCOIN</button>
+          <a class="btn btn-outline" href="#play">Explore the game ↓</a>
+        </div>
+        <p class="small-note">Demo dApp running on the Ethereum Sepolia test network.</p>
+      </div>
+      <div class="hero-art" aria-label="Mushroom Kingdom themed illustration">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="castle">🏰</div><div class="coin coin-one">🪙</div><div class="coin coin-two">🪙</div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="pipe">▥</div><div class="hero-mushroom">🍄</div>
+        <div class="ground"></div>
+      </div>
+    </section>
+
+
+    <section class="mini-game-wrap" id="miniGame">
+      <div class="mini-game-heading">
+        <div><p class="eyebrow">MARIOVERSE ORIGINAL ADVENTURE</p><h2>The Lost Kingdoms 🍄</h2>
+        <p class="game-intro">Three kingdoms, each harder than the last. Collect Star Shards, free the caged Glowkins and reach the portal before time runs out. No wallet needed.</p></div>
+        <div class="game-scoreboard">
+          <span>COINS <strong id="gameCoins">0</strong></span>
+          <span>SHARDS <strong id="gameShards">0/5</strong></span>
+          <span>RESCUES <strong id="gameRescues">0/2</strong></span>
+          <span>TIME <strong id="gameTime">120</strong></span>
+          <span>❤️ <strong id="gameLives">3</strong></span>
+        </div>
+      </div>
+      <div class="world-picker" aria-label="Choose a kingdom">
+        <button class="world-tab active" data-world="0" aria-pressed="true">🌳 Forest of Dreams</button>
+        <button class="world-tab" data-world="1" aria-pressed="false">🌋 Lava Fortress</button>
+        <button class="world-tab" data-world="2" aria-pressed="false">❄️ Frozen Kingdom</button>
+      </div>
+      <div class="quest-strip">
+        <span>📜 <strong>MISSION:</strong> Find 5 Star Shards</span>
+        <span>🏮 Free 2 caged Glowkins</span>
+        <span>🌀 Reach the portal before time runs out</span>
+      </div>
+      <div class="game-frame">
+        <canvas id="gameCanvas" width="900" height="360" aria-label="The Lost Kingdoms platform game"></canvas>
+        <div id="gameOverlay" class="game-overlay">
+          <div id="overlayCard" class="overlay-card menu" role="dialog" aria-live="polite">
+            <div id="overlayIcon" class="overlay-icon">🌳</div>
+            <h3 id="overlayTitle">Save the Lost Kingdoms</h3>
+            <p id="overlayText">Collect 5 Star Shards, free 2 Glowkins, then reach the portal.</p>
+            <div id="overlayStats" class="overlay-stats" hidden></div>
+            <div class="overlay-actions">
+              <button id="startGameBtn" class="btn btn-yellow">Start adventure ▶</button>
+              <button id="overlaySecondaryBtn" class="btn btn-ghost" hidden>Replay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="game-controls">
+        <div class="keyboard-hint"><strong>CONTROLS</strong><span>← → / A D Move</span><span>Space / ↑ Jump (hold = higher)</span><span>Shift Dash</span><span>P Pause</span></div>
+        <div class="touch-controls"><button id="leftBtn" aria-label="Move left">◀</button><button id="jumpBtn" aria-label="Jump">⬆</button><button id="dashBtn" aria-label="Dash">»</button><button id="rightBtn" aria-label="Move right">▶</button></div>
+        <div class="game-buttons">
+          <button id="soundBtn" class="btn btn-light" aria-pressed="true">🔊 Music + effects</button>
+          <button id="restartGameBtn" class="btn btn-light">↻ Restart world</button>
+        </div>
+      </div>
+      <div class="powerup-legend"><span>🛡️ Shield bubble: survives one hit</span><span>⚡ Speed gem</span><span>🌟 Star Shard</span><span>🏮 Glowkin villager</span><span>🌋 Lava: fire spirits and falling rocks</span><span>❄️ Ice: slippery floors and icicles</span></div>
+      <p class="game-footnote">Your adventure score is stored only in this game session. Later, completed kingdoms can be connected to on-chain MCOIN rewards.</p>
+    </section>
+
+    <section class="rewards-wrap" id="rewards">
+      <p class="eyebrow">MISSION REWARDS</p>
+      <h2>Turn kingdoms into MCOIN</h2>
+      <p class="game-intro">Clear a kingdom, then request your reward. The game admin (the wallet that owns the MarioCoin contract) approves it on the blockchain. Each kingdom pays each wallet only once.</p>
+      <div id="rewardRows" class="reward-rows"></div>
+      <div id="adminPanel" class="admin-panel" hidden>
+        <h3>🛡️ Admin: approve rewards</h3>
+        <p class="hint">Only the contract owner sees this panel. The contract itself also refuses reward calls from anyone else.</p>
+        <div id="pendingList" class="pending-list"></div>
+        <div class="admin-manual">
+          <input id="adminPlayer" placeholder="Player wallet 0x..." autocomplete="off" />
+          <select id="adminKingdom"><option value="0">Forest of Dreams (20)</option><option value="1">Lava Fortress (30)</option><option value="2">Frozen Kingdom (50)</option></select>
+          <button id="adminRewardBtn" class="btn btn-red">Send reward</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="play">
+      <article class="stat-card"><span class="stat-icon">🪙</span><p>YOUR MCOIN BALANCE</p><strong id="balance">—</strong><small>MarioVerse Coin</small></article>
+      <article class="stat-card"><span class="stat-icon">👛</span><p>CONNECTED WALLET</p><strong class="wallet-value" id="walletAddress">Not connected</strong><small id="walletStatus">Connect MetaMask to start</small></article>
+      <article class="stat-card"><span class="stat-icon">⭐</span><p>NFT MINT PRICE</p><strong>25 MCOIN</strong><small>One character collectible</small></article>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">PLAYER ACTIONS</p><h2>Choose your adventure</h2></div><span class="section-badge">POWER UP!</span></section>
+    <section class="action-grid">
+      <article class="game-card claim-card">
+        <div class="card-emoji">🎁</div><h3>Daily Coin Reward</h3>
+        <p>Claim 10 MCOIN to refill your wallet. One claim is available every 24 hours per wallet.</p>
+        <button id="claimBtn" class="btn btn-red full">Claim 10 MCOIN</button>
+      </article>
+      <article class="game-card transfer-card">
+        <div class="card-emoji">📨</div><h3>Send MCOIN</h3>
+        <p>Share your coins with another player using their Ethereum wallet address.</p>
+        <label for="recipient">Recipient wallet address</label>
+        <input id="recipient" placeholder="0x..." autocomplete="off" />
+        <label for="amount">Amount (MCOIN)</label>
+        <input id="amount" type="number" min="0" step="any" placeholder="e.g. 5" />
+        <button id="transferBtn" class="btn btn-blue full">Send coins</button>
+      </article>
+      <article class="game-card nft-card">
+        <div class="card-emoji">🏆</div><h3>Mint a Character NFT</h3>
+        <p>Spend 25 MCOIN to mint a collectible. Paste a metadata URI (for example, an IPFS JSON URI).</p>
+        <label for="metadataUri">Character metadata URI</label>
+        <input id="metadataUri" placeholder="ipfs://... or https://..." />
+        <button id="mintBtn" class="btn btn-green full">Approve &amp; mint NFT</button>
+        <small class="hint">You must approve the NFT contract to spend 25 MCOIN first. The app does this for you.</small>
+      </article>
+    </section>
+
+    <section class="bottom-panel">
+      <div><p class="eyebrow">ON-CHAIN ACTIVITY</p><h2>Recent adventure log</h2><p class="muted">Transactions submitted by this interface will appear here.</p></div>
+      <div id="activity" class="activity-list"><p class="empty-state">Connect your wallet to begin your adventure.</p></div>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer><span>🍄 MarioVerse</span><span>Educational BSFT project · Not affiliated with Nintendo</span></footer>
+</body>
+</html>
